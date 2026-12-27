@@ -1,38 +1,14 @@
-from typing import TypedDict
-
 from httpx import Response
 
 from clients.api_client import APIClient
+from clients.files.files_schema import (
+    CreateFileRequestSchema,
+    CreateFileResponseSchema,
+)
 from clients.private_http_builder import (
-    AuthenticationUserDict,
+    AuthenticationUserSchema,
     get_private_http_client,
 )
-
-
-class File(TypedDict):
-    """
-    Описание структуры файла.
-    """
-    id: str
-    url: str
-    filename: str
-    directory: str
-
-
-class CreateFileRequestDict(TypedDict):
-    """
-    Описание структуры запроса на создание файла.
-    """
-    filename: str
-    directory: str
-    upload_file: str
-
-
-class CreateFileResponseDict(TypedDict):
-    """
-    Описание структуры ответа создания файла.
-    """
-    file: File
 
 
 class FilesClient(APIClient):
@@ -49,22 +25,18 @@ class FilesClient(APIClient):
         """
         return self.get(f"/api/v1/files/{file_id}")
 
-    def create_file_api(self, request: CreateFileRequestDict) -> Response:
+    def create_file_api(self, request: CreateFileRequestSchema) -> Response:
         """
         Метод создания файла.
 
-        :param request: Словарь с filename, directory, upload_file.
+        :param request: Pydantic-модель с filename, directory, upload_file.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
-        with open(request["upload_file"], "rb") as upload_file:
-            return self.post(
-                "/api/v1/files",
-                data={
-                    "filename": request["filename"],
-                    "directory": request["directory"]
-                },
-                files={"upload_file": upload_file}
-            )
+        return self.post(
+            "/api/v1/files",
+            data=request.model_dump(by_alias=True, exclude={"upload_file"}),
+            files={"upload_file": open(request.upload_file, "rb")}
+        )
 
     def delete_file_api(self, file_id: str) -> Response:
         """
@@ -77,24 +49,24 @@ class FilesClient(APIClient):
 
     def create_file(
             self,
-            request: CreateFileRequestDict
-    ) -> CreateFileResponseDict:
+            request: CreateFileRequestSchema
+    ) -> CreateFileResponseSchema:
         """
         Метод создает файл и возвращает данные ответа.
 
-        :param request: Словарь с filename, directory, upload_file.
-        :return: Словарь с данными созданного файла.
+        :param request: Pydantic-модель с filename, directory, upload_file.
+        :return: Pydantic-модель с данными созданного файла.
         """
         response = self.create_file_api(request)
-        return response.json()
+        return CreateFileResponseSchema.model_validate_json(response.text)
 
 
-def get_files_client(user: AuthenticationUserDict) -> FilesClient:
+def get_files_client(user: AuthenticationUserSchema) -> FilesClient:
     """
     Функция создаёт экземпляр FilesClient
     с уже настроенным HTTP-клиентом.
 
-    :param user: Словарь с email и password пользователя.
+    :param user: Pydantic-модель с email и password пользователя.
     :return: Готовый к использованию FilesClient.
     """
     return FilesClient(client=get_private_http_client(user))

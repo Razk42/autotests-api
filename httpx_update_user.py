@@ -1,12 +1,12 @@
 import httpx
 
-from tools.fakers import get_random_email
+from tools.fakers import fake
 
 BASE_URL = "http://localhost:8000/api/v1"
 
 # Создаем пользователя
 create_user_payload = {
-    "email": get_random_email(),
+    "email": fake.email(),
     "password": "string",
     "lastName": "string",
     "firstName": "string",
@@ -40,7 +40,7 @@ user_id = create_user_response_data["user"]["id"]
 access_token = login_response_data["token"]["accessToken"]
 update_user_headers = {"Authorization": f"Bearer {access_token}"}
 update_user_payload = {
-    "email": get_random_email(),
+    "email": fake.email(),
     "lastName": "updated last name",
     "firstName": "updated first name",
     "middleName": "updated middle name"

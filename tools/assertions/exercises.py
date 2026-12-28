@@ -1,3 +1,5 @@
+import allure
+
 from clients.errors_schema import InternalErrorResponseSchema
 from clients.exercises.exercises_schema import (
     CreateExerciseRequestSchema,
@@ -12,6 +14,7 @@ from tools.assertions.base import assert_equal, assert_length
 from tools.assertions.errors import assert_internal_error_response
 
 
+@allure.step("Check create exercise response")
 def assert_create_exercise_response(
         request: CreateExerciseRequestSchema,
         response: CreateExerciseResponseSchema
@@ -44,6 +47,7 @@ def assert_create_exercise_response(
     )
 
 
+@allure.step("Check exercise")
 def assert_exercise(
         actual: ExerciseSchema,
         expected: ExerciseSchema
@@ -69,6 +73,7 @@ def assert_exercise(
     )
 
 
+@allure.step("Check get exercise response")
 def assert_get_exercise_response(
         get_exercise_response: GetExerciseResponseSchema,
         create_exercise_response: CreateExerciseResponseSchema
@@ -87,6 +92,7 @@ def assert_get_exercise_response(
     )
 
 
+@allure.step("Check update exercise response")
 def assert_update_exercise_response(
         request: UpdateExerciseRequestSchema,
         response: UpdateExerciseResponseSchema
@@ -118,6 +124,7 @@ def assert_update_exercise_response(
     )
 
 
+@allure.step("Check exercise not found response")
 def assert_exercise_not_found_response(
         actual: InternalErrorResponseSchema
 ) -> None:
@@ -132,6 +139,7 @@ def assert_exercise_not_found_response(
     assert_internal_error_response(actual, expected)
 
 
+@allure.step("Check get exercises response")
 def assert_get_exercises_response(
         get_exercises_response: GetExercisesResponseSchema,
         create_exercise_responses: list[CreateExerciseResponseSchema]

@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     Настройки автотестов, значения берутся из файла .env.
     """
     model_config = SettingsConfigDict(
+        extra="allow",  # Разрешаем переменные тестового сервера и CI
         env_file=".env",
         env_file_encoding="utf-8",
         env_nested_delimiter="."

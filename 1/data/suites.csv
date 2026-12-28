@@ -1,0 +1,115 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"
+Проверяет получение списка курсов пользователя.
+
+:param courses_client: API-клиент для работы с курсами.
+:param function_user: Пользователь, курсы которого запрашиваем.
+:param function_course: Курс, созданный перед тестом.
+","36","Get courses","LMS service","2026-12-28","passed","2026-12-28","Get entities","Courses","",""
+"
+Проверяет получение списка заданий курса.
+
+:param exercises_client: API-клиент для работы с заданиями.
+:param function_course: Курс, задания которого запрашиваем.
+:param function_exercise: Задание, созданное перед тестом.
+","11","Get exercises","LMS service","2026-12-28","passed","2026-12-28","Get entities","Exercises","",""
+"
+Проверяет успешное создание файла.
+
+:param files_client: API-клиент для работы с файлами.
+","197","Create file","LMS service","2026-12-28","passed","2026-12-28","Create entity","Files","",""
+"
+Проверяет успешную аутентификацию созданного пользователя.
+
+:param function_user: Пользователь, созданный перед тестом.
+:param authentication_client: API-клиент для аутентификации.
+","199","Login with correct email and password","LMS service","2026-12-28","passed","2026-12-28","Login","Authentication","",""
+"
+Проверяет успешное создание пользователя с разными доменами email.
+
+:param email: Домен электронной почты пользователя.
+:param public_users_client: API-клиент для создания пользователя.
+","527","Create user","LMS service","2026-12-28","passed","2026-12-28","Create entity","Users","",""
+"
+Проверяет успешное создание курса.
+
+:param courses_client: API-клиент для работы с курсами.
+:param function_user: Пользователь, который создает курс.
+:param function_file: Файл для превью курса.
+","18","Create course","LMS service","2026-12-28","passed","2026-12-28","Create entity","Courses","",""
+"
+Проверяет получение данных текущего пользователя.
+
+:param function_user: Пользователь, созданный перед тестом.
+:param private_users_client: API-клиент с авторизацией
+    этого пользователя.
+","7","Get user me","LMS service","2026-12-28","passed","2026-12-28","Get entity","Users","",""
+"
+Проверяет успешное создание пользователя с разными доменами email.
+
+:param email: Домен электронной почты пользователя.
+:param public_users_client: API-клиент для создания пользователя.
+","385","Create user","LMS service","2026-12-28","passed","2026-12-28","Create entity","Users","",""
+"
+Проверяет успешное создание задания.
+
+:param exercises_client: API-клиент для работы с заданиями.
+:param function_course: Курс, в котором создается задание.
+","13","Create exercise","LMS service","2026-12-28","passed","2026-12-28","Create entity","Exercises","",""
+"
+Проверяет удаление файла.
+
+:param files_client: API-клиент для работы с файлами.
+:param function_file: Файл, созданный перед тестом.
+","210","Delete file","LMS service","2026-12-28","passed","2026-12-28","Delete entity","Files","",""
+"
+Проверяет ошибку при создании файла с пустой директорией.
+
+:param files_client: API-клиент для работы с файлами.
+","195","Create file with empty directory","LMS service","2026-12-28","passed","2026-12-28","Validate entity","Files","",""
+"
+Проверяет успешное создание пользователя с разными доменами email.
+
+:param email: Домен электронной почты пользователя.
+:param public_users_client: API-клиент для создания пользователя.
+","294","Create user","LMS service","2026-12-28","passed","2026-12-28","Create entity","Users","",""
+"
+Проверяет получение данных файла.
+
+:param files_client: API-клиент для работы с файлами.
+:param function_file: Файл, созданный перед тестом.
+","197","Get file","LMS service","2026-12-28","passed","2026-12-28","Get entity","Files","",""
+"
+Проверяет получение данных задания.
+
+:param exercises_client: API-клиент для работы с заданиями.
+:param function_exercise: Задание, созданное перед тестом.
+","12","Get exercise","LMS service","2026-12-28","passed","2026-12-28","Get entity","Exercises","",""
+"
+Проверяет ошибку при запросе файла с некорректным file_id.
+
+:param files_client: API-клиент для работы с файлами.
+","203","Get file with incorrect file id","LMS service","2026-12-28","passed","2026-12-28","Validate entity","Files","",""
+"
+Проверяет успешное обновление курса.
+
+:param courses_client: API-клиент для работы с курсами.
+:param function_course: Курс, созданный перед тестом.
+","205","Update course","LMS service","2026-12-28","passed","2026-12-28","Update entity","Courses","",""
+"
+Проверяет ошибку при создании файла с пустым именем.
+
+:param files_client: API-клиент для работы с файлами.
+","9","Create file with empty filename","LMS service","2026-12-28","passed","2026-12-28","Validate entity","Files","",""
+"
+Проверяет удаление задания.
+
+:param exercises_client: API-клиент для работы с заданиями.
+:param function_exercise: Задание, созданное перед тестом.
+","205","Delete exercise","LMS service","2026-12-28","passed","2026-12-28","Delete entity","Exercises","",""
+"
+Проверяет успешное обновление задания.
+
+:param exercises_client: API-клиент для работы с заданиями.
+:param function_exercise: Задание, созданное перед тестом.
+","11","Update exercise","LMS service","2026-12-28","passed","2026-12-28","Update entity","Exercises","",""

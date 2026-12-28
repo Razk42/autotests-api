@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQ0LjAzNTI2NyIsInVzZXJfaWQiOiIxOTk0NDczNC0xZGVlLTRmOTktOWRmYS1jMTEyNGY4YjZkODMifQ.MWFrP3RVPeqcBI3GOgM7rw61WhS-YHHGBCr26uHCjtY' \
+  -H 'content-length: 328' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Alone goal take interest.","maxScore":72,"minScore":17,"description":"Hospital remember state morning act those still worry. Ok military industry those according soon different.","estimatedTime":"10 weeks","previewFileId":"913ba35d-2e2f-419f-8c59-c251723019a7","createdByUserId":"19944734-1dee-4f99-9dfa-c1124f8b6d83"}'

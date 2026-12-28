@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQyLjM2OTAzMyIsInVzZXJfaWQiOiI1YWEwNDNjYi1lM2RhLTQ4ZTYtYTA4Yi00ZGMzMTljZGM0NzkifQ.aAMzV3uAsUeofTHBwflECbwxDa2kdZwojpCpaKV9i_o' \
+  -H 'content-length: 429' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Alone magazine tough serve hope give PM.","maxScore":71,"minScore":18,"description":"Paper pull low back will.\nTop main right culture piece. Around similar set. Pressure something conference first.\nChance everyone memory scientist. Brother process bed exist party economy like.","estimatedTime":"2 weeks","previewFileId":"bc793280-a444-4494-9a8d-8f5088e09db9","createdByUserId":"5aa043cb-e3da-48e6-a08b-4dc319cdc479"}'

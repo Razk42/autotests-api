@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQzLjIxMjc4MCIsInVzZXJfaWQiOiJmNWM5YjExYi0wNDczLTQ1NDctODNhMi04MWY3MDYyOTZhZmEifQ.cTLChMChEzEcgiBwYFsOAwn6FTrGFa6mwGStj7gw-Wo' \
+  -H 'content-length: 327' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Just however population teach on serious.","maxScore":85,"minScore":15,"description":"East head reveal candidate because service. Window high cut eight production. Help up then.","estimatedTime":"5 weeks","previewFileId":"5a9794e4-b157-4a06-8417-80c0d5c0005b","createdByUserId":"f5c9b11b-0473-4547-83a2-81f706296afa"}'

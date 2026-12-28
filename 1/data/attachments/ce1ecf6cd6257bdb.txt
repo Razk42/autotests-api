@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQxLjk2NzEzOCIsInVzZXJfaWQiOiJjYzExYTE5ZC01ZWFkLTQ4ZTctYTNiNS1jNzRjOWQ3ZmI3YTkifQ.LSf19NZdThu3sZfkvc5zlxgDhQL2gJl7XYt3b2yoVdM' \
+  -H 'content-length: 343' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Offer expert itself part sure.","maxScore":78,"minScore":22,"description":"Entire record open professional treatment performance. Fall structure one still. For matter simply everybody position.","estimatedTime":"5 weeks","previewFileId":"35269c16-b2ce-4935-9c27-c12317742187","createdByUserId":"cc11a19d-5ead-48e7-a3b5-c74c9d7fb7a9"}'

@@ -1,0 +1,11 @@
+curl -X 'PATCH' \
+  'http://localhost:8000/api/v1/courses/70b86b75-0219-4a0e-8c62-72708e25fae4' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQzLjIxMjc4MCIsInVzZXJfaWQiOiJmNWM5YjExYi0wNDczLTQ1NDctODNhMi04MWY3MDYyOTZhZmEifQ.cTLChMChEzEcgiBwYFsOAwn6FTrGFa6mwGStj7gw-Wo' \
+  -H 'content-length: 263' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Road consider knowledge.","maxScore":52,"minScore":22,"description":"Outside learn nor television just six. Good try management laugh. Good central per end how.\nShow a enter clearly create wide. Modern however meeting play.","estimatedTime":"10 weeks"}'

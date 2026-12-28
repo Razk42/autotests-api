@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQzLjAyMDIxNSIsInVzZXJfaWQiOiJhMDYyMDhmYy1jY2M0LTQwN2UtODIwMC1lZTkxNmIzODkyYTgifQ.U0QIsdnC5VvJfCRQLRicSkKGyna_CJMik0_Dv3LLHso' \
+  -H 'content-length: 410' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Political suggest beautiful weight.","maxScore":74,"minScore":11,"description":"Serious whatever rather. News base do add reason. Stock speak last. Explain during quality accept little often rise.\nDesign question meeting why school size. Beyond wind past out.","estimatedTime":"2 weeks","previewFileId":"493cd01e-4041-4d65-a773-dab936f107d5","createdByUserId":"a06208fc-ccc4-407e-8200-ee916b3892a8"}'

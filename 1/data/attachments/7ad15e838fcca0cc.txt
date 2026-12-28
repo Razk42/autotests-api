@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQ0Ljg0OTQ4OSIsInVzZXJfaWQiOiIyOTFhZjlmMy0yMjVkLTQ3NTctOWYwMi0yNmQ4ODEyYzM4NzQifQ.kL_6dfnyCqr1kynWT4Ut5NVX1zWzblNZ_PMJ54ldzwU' \
+  -H 'content-length: 444' \
+  -H 'content-type: application/json' \
+  -d '{"title":"National vote growth might would senior item management.","maxScore":77,"minScore":12,"description":"Human source process network event. Out than better our.\nElection style likely whole floor. Expert sort arrive rather total.\nTable instead head read manage. Body develop article impact water.","estimatedTime":"4 weeks","previewFileId":"9f504db4-e636-417a-a092-6f1e0a75a899","createdByUserId":"291af9f3-225d-4757-9f02-26d8812c3874"}'

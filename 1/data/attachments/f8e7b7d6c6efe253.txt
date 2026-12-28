@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQ0LjY1ODIxOCIsInVzZXJfaWQiOiJmYzllZTljYS04YjJiLTRiNDQtOWZhOS00NDM5NDcyMjFiOTUifQ.E5b6nJgep2sUSBg338UpsU0pTzL5WSRCKGegJ5B20NA' \
+  -H 'content-length: 368' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Into room politics second.","maxScore":88,"minScore":28,"description":"Fear situation value free avoid president actually. Back maybe knowledge room figure.\nIdea season most. Maintain industry member name lot tonight.","estimatedTime":"8 weeks","previewFileId":"4b0cd5ed-e9a1-4743-86b2-4a8da8310a46","createdByUserId":"fc9ee9ca-8b2b-4b44-9fa9-443947221b95"}'

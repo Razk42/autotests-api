@@ -1,0 +1,11 @@
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/courses' \
+  -H 'host: localhost:8000' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHBpcmUiOiIyMDI2LTEyLTI4VDIwOjEyOjQzLjY0MzczNCIsInVzZXJfaWQiOiJmNzE3YzZiZi00ODg4LTQ2N2MtYjRiZS05NzFiNzAyZjYyMzUifQ.HYp-ak2FaLOkpiY9ymQ1MT4JzYTylUSZQmc2Y-fXIa0' \
+  -H 'content-length: 432' \
+  -H 'content-type: application/json' \
+  -d '{"title":"Sit financial base mean military response.","maxScore":95,"minScore":20,"description":"Against you series nation trade. Owner fight stop smile.\nFor arrive when share nice class. Later during leader identify participant.\nMorning star game glass scene short along. What some reveal.","estimatedTime":"1 weeks","previewFileId":"64665ade-f740-4da3-9c4d-bb5d0da07418","createdByUserId":"f717c6bf-4888-467c-b4be-971b702f6235"}'

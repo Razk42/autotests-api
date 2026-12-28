@@ -1,0 +1,56 @@
+from clients.errors_schema import (
+    InternalErrorResponseSchema,
+    ValidationErrorResponseSchema,
+    ValidationErrorSchema,
+)
+from tools.assertions.base import assert_equal, assert_length
+
+
+def assert_validation_error(
+        actual: ValidationErrorSchema,
+        expected: ValidationErrorSchema
+) -> None:
+    """
+    Проверяет, что ошибка валидации соответствует ожидаемому значению.
+
+    :param actual: Фактическая ошибка.
+    :param expected: Ожидаемая ошибка.
+    :raises AssertionError: Если значения полей не совпадают.
+    """
+    assert_equal(actual.type, expected.type, "type")
+    assert_equal(actual.input, expected.input, "input")
+    assert_equal(actual.context, expected.context, "context")
+    assert_equal(actual.message, expected.message, "message")
+    assert_equal(actual.location, expected.location, "location")
+
+
+def assert_validation_error_response(
+        actual: ValidationErrorResponseSchema,
+        expected: ValidationErrorResponseSchema
+) -> None:
+    """
+    Проверяет, что ответ API с ошибками валидации
+    соответствует ожидаемому значению.
+
+    :param actual: Фактический ответ API.
+    :param expected: Ожидаемый ответ API.
+    :raises AssertionError: Если значения полей не совпадают.
+    """
+    assert_length(actual.details, expected.details, "details")
+
+    for index, detail in enumerate(expected.details):
+        assert_validation_error(actual.details[index], detail)
+
+
+def assert_internal_error_response(
+        actual: InternalErrorResponseSchema,
+        expected: InternalErrorResponseSchema
+) -> None:
+    """
+    Проверяет внутреннюю ошибку, например 404 (File not found).
+
+    :param actual: Фактический ответ API.
+    :param expected: Ожидаемый ответ API.
+    :raises AssertionError: Если значения полей не совпадают.
+    """
+    assert_equal(actual.details, expected.details, "details")

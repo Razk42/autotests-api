@@ -6,10 +6,15 @@ from clients.exercises.exercises_client import ExercisesClient
 from clients.exercises.exercises_schema import (
     CreateExerciseRequestSchema,
     CreateExerciseResponseSchema,
+    GetExerciseResponseSchema,
 )
 from fixtures.courses import CourseFixture
+from fixtures.exercises import ExerciseFixture
 from tools.assertions.base import assert_status_code
-from tools.assertions.exercises import assert_create_exercise_response
+from tools.assertions.exercises import (
+    assert_create_exercise_response,
+    assert_get_exercise_response,
+)
 from tools.assertions.schema import validate_json_schema
 
 
@@ -43,6 +48,35 @@ class TestExercises:
         # Проверяем статус-код и тело ответа
         assert_status_code(response.status_code, HTTPStatus.OK)
         assert_create_exercise_response(request, response_data)
+
+        # Проверяем, что тело ответа соответствует ожидаемой JSON-схеме
+        validate_json_schema(
+            response.json(),
+            response_data.model_json_schema()
+        )
+
+    def test_get_exercise(
+            self,
+            exercises_client: ExercisesClient,
+            function_exercise: ExerciseFixture
+    ) -> None:
+        """
+        Проверяет получение данных задания.
+
+        :param exercises_client: API-клиент для работы с заданиями.
+        :param function_exercise: Задание, созданное перед тестом.
+        """
+        # Запрашиваем данные созданного задания
+        response = exercises_client.get_exercise_api(
+            function_exercise.response.exercise.id
+        )
+        response_data = GetExerciseResponseSchema.model_validate_json(
+            response.text
+        )
+
+        # Проверяем статус-код и тело ответа
+        assert_status_code(response.status_code, HTTPStatus.OK)
+        assert_get_exercise_response(response_data, function_exercise.response)
 
         # Проверяем, что тело ответа соответствует ожидаемой JSON-схеме
         validate_json_schema(

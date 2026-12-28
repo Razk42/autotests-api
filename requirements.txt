@@ -1,0 +1,12 @@
+allure-pytest==2.16.2
+email-validator==2.4.0
+Faker==40.83.0
+grpcio==1.86.1
+grpcio-tools==1.86.1
+httpx==0.29.0
+jsonschema==4.26.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pytest==9.2.0
+pytest-xdist==3.9.0
+websockets==17.4

@@ -14,6 +14,7 @@ from clients.files.files_schema import (
     CreateFileResponseSchema,
     GetFileResponseSchema,
 )
+from config import settings
 from fixtures.files import FileFixture
 from tools.allure.epics import AllureEpic
 from tools.allure.features import AllureFeature
@@ -56,7 +57,7 @@ class TestFiles:
         """
         # Формируем и отправляем запрос на создание файла
         request = CreateFileRequestSchema(
-            upload_file="./testdata/files/image.png"
+            upload_file=settings.test_data.image_png_file
         )
         response = files_client.create_file_api(request)
         response_data = CreateFileResponseSchema.model_validate_json(
@@ -122,7 +123,7 @@ class TestFiles:
         # Формируем и отправляем запрос с пустым именем файла
         request = CreateFileRequestSchema(
             filename="",
-            upload_file="./testdata/files/image.png"
+            upload_file=settings.test_data.image_png_file
         )
         response = files_client.create_file_api(request)
         response_data = ValidationErrorResponseSchema.model_validate_json(
@@ -159,7 +160,7 @@ class TestFiles:
         # Формируем и отправляем запрос с пустой директорией
         request = CreateFileRequestSchema(
             directory="",
-            upload_file="./testdata/files/image.png"
+            upload_file=settings.test_data.image_png_file
         )
         response = files_client.create_file_api(request)
         response_data = ValidationErrorResponseSchema.model_validate_json(

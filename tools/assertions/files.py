@@ -11,6 +11,7 @@ from clients.files.files_schema import (
     FileSchema,
     GetFileResponseSchema,
 )
+from config import settings
 from tools.assertions.base import assert_equal
 from tools.assertions.errors import (
     assert_internal_error_response,
@@ -32,7 +33,8 @@ def assert_create_file_response(
     """
     # Формируем ожидаемую ссылку на загруженный файл
     expected_url = (
-        f"http://localhost:8000/static/{request.directory}/{request.filename}"
+        f"{settings.http_client.client_url}static/"
+        f"{request.directory}/{request.filename}"
     )
 
     assert_equal(str(response.file.url), expected_url, "url")

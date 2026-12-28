@@ -6,6 +6,7 @@ from clients.files.files_schema import (
     CreateFileRequestSchema,
     CreateFileResponseSchema,
 )
+from config import settings
 from fixtures.users import UserFixture
 
 
@@ -37,6 +38,8 @@ def function_file(files_client: FilesClient) -> FileFixture:
     :param files_client: API-клиент для загрузки файла.
     :return: Запрос и ответ создания файла.
     """
-    request = CreateFileRequestSchema(upload_file="./testdata/files/image.png")
+    request = CreateFileRequestSchema(
+        upload_file=settings.test_data.image_png_file
+    )
     response = files_client.create_file(request)
     return FileFixture(request=request, response=response)

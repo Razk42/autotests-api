@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from httpx import Client
 from pydantic import BaseModel
 
@@ -7,17 +9,24 @@ from clients.authentication.authentication_client import (
 from clients.authentication.authentication_schema import LoginRequestSchema
 
 
-class AuthenticationUserSchema(BaseModel):
+class AuthenticationUserSchema(BaseModel, frozen=True):
     """
     Описание структуры данных пользователя для авторизации.
+
+    frozen=True делает модель неизменяемой и хешируемой,
+    это нужно для кеширования через lru_cache.
     """
     email: str
     password: str
 
 
+@lru_cache(maxsize=None)
 def get_private_http_client(user: AuthenticationUserSchema) -> Client:
     """
     Функция создаёт экземпляр httpx.Client с аутентификацией пользователя.
+
+    Результат кешируется: для одного и того же пользователя
+    запрос на аутентификацию выполняется только один раз.
 
     :param user: Pydantic-модель с email и password пользователя.
     :return: Готовый к использованию объект httpx.Client
